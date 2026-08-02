@@ -1,0 +1,1883 @@
+/* تنظیمات پایه */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #fdf9f9; /* پس‌زمینه خاکستری روشن مطابق تصویر */
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- بخش Header / Navbar --- */
+/* .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  background-color: transparent;
+  background: #fff;
+} */
+
+.container {
+  max-width: 1000px; /* حداکثر عرض محتوا (می‌توانید به دلخواه کم یا زیاد کنید) */
+  margin: 0 auto;    /* قرار گرفتن در وسط صفحه */
+  width: 100%;
+  padding: 0 20px;   /* فاصله ایمن از لبه‌ها در موبایل */
+}
+
+/* هدر (کل عرض صفحه را می‌گیرد) */
+.navbar {
+  width: 100%;
+  padding: 20px 0;
+  background-color: transparent;
+  background: #fff;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 9999;  
+}
+
+/* چیدمان داخلی هدر */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* تنظیمات عکس لوگو */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 30px; /* ارتفاع مناسب برای لوگو در هدر */
+  width: auto;  /* حفظ نسبت تصویر */
+  display: block;
+  object-fit: contain;
+}
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #000;
+}
+
+
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* دکمه‌های عمومی */
+.btn {
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-dark {
+  background-color: #0d0e12;
+  color: #fff;
+  border: 1px solid #0d0e12;
+}
+
+.btn-dark:hover {
+  background-color: #2a2b30;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #1a1a1a;
+  border: 1px solid #d1d5db;
+}
+
+.btn-outline:hover {
+  border-color: #000;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+/* --- بخش اصلی (Hero Section) --- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  padding: 60px 20px;
+  margin-top: 20px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e5e7eb;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 30px;
+}
+
+.star-icon {
+  background-color: #000;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.hero-title {
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: #0d0e12;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 35px;
+  max-width: 600px;
+}
+
+.hero-buttons a {
+  display: flex;
+  gap: 12px;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* در حالت دسکتاپ آیکون منو مخفی است */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 14px; /* ارتفاع برای ایجاد دو خط با فاصله */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 100;
+}
+
+/* استایل دو خط */
+.menu-toggle .bar {
+  width: 100%;
+  height: 2px;
+  background-color: #0d0e12;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* کانتینر نگه‌دارنده ویدیو */
+.hero-video-wrapper {
+  width: 100%;
+  max-width: 1000px;        /* حداکثر عرض ویدیو برای هماهنگی با طرح */
+  margin: 40px auto 0 auto;  /* فاصله از دکمه‌های بالا و وسط‌چین شدن */
+  padding: 0 20px; 
+  margin-top: 80px;
+}
+
+/* استایل خود عنصر ویدیو */
+.hero-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;      /* حفظ نسبت ابعاد استاندارد ویدیو */
+  border-radius: 16px;       /* گرد کردن گوشه‌های ویدیو مطابق عکس */
+  object-fit: cover;         /* پر کردن کادر بدون کشیدگی */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* سایه ملایم زیر ویدیو */
+  display: block;
+}
+
+
+/* ==========================================
+   بخش Featured Listings
+   ========================================== */
+.featured-listings {
+  padding: 60px 0 80px 0;
+  width: 100%;
+}
+
+/* هدر بخش */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  gap: 20px;
+  font-size: 12px;
+
+}
+
+.section-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 11px;
+  color: #666;
+  max-width: 320px;
+  line-height: 1.5;
+  text-align: left;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* چیدمان کارت‌ها با CSS Grid */
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* کارت‌ها */
+.property-card1 {
+  grid-column: span 4; /* به‌صورت پیش‌فرض هر کارت ۴ ستون از ۱۲ ستون را می‌گیرد (۳ کارت در هر ردیف) */
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  background: #eee;
+  border-radius: 20px;
+  
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+}
+
+/* کارت اول که بزرگتر است (۲ ستون از ۳ ستون ردیف اول را می‌گیرد) */
+.property-card1.card-large {
+  grid-column: span 8;
+}
+
+/* تصویر کارت */
+.card-image-wrapper1 {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.property-card1:hover .card-img {
+  transform: scale(1.03);
+}
+
+/* بج‌های روی عکس (Houses, Rent) */
+.card-badges1 {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.badge-tag1 {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-dark1 {
+  background-color: rgba(13, 14, 18, 0.85);
+  color: #fff;
+  
+}
+
+.badge-light {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #1a1a1a;
+  
+}
+
+/* اطلاعات زیر عکس */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px;
+}
+
+.property-title {
+  font-size: 16px;
+  margin-top: -10px;
+  font-weight: 600;
+  color: #111;
+}
+
+.property-address {
+  font-size: 10px;
+  color: #777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ==========================================
+   OUR BENEFITS SECTION STYLES
+   ========================================== */
+.benefits-section {
+  padding: 80px 0;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  background: #eee;
+}
+
+.benefits-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* --- سمت چپ: گالری و بج‌های شناور --- */
+.benefits-left {
+  position: relative;
+  width: 100%;
+}
+
+.image-gallery {
+  position: relative;
+  width: 100%;
+  height: 580px;
+}
+
+.img-box {
+  position: absolute;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* تنظیم موقعیت تک تک عکس‌ها */
+.main-img {
+  width: 75%;
+  height: 440px;
+  top: 30px;
+  left: 5%;
+  z-index: 1;
+}
+
+.top-right-img {
+  width: 45%;
+  height: 220px;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.bottom-left-img {
+  width: 42%;
+  height: 180px;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+}
+
+/* استایل بج‌های سفید و شناور روی عکس‌ها */
+.floating-badge {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.check-icon {
+  background-color: #0d0e12;
+  color: #fff;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+
+/* موقعیت دقیق بج‌ها مطابق عکس */
+.badge-1 { top: 30px; right: 25%; }
+.badge-2 { top: 170px; left: 0; }
+.badge-3 { top: 230px; right: 10%; }
+.badge-4 { bottom: 180px; left: 5%; }
+.badge-5 { bottom: 30px; left: 35%; }
+
+
+/* --- سمت راست: محتوا --- */
+.benefits-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.benefits-title {
+  font-size: 38px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin: 12px 0 16px 0;
+}
+
+.benefits-desc {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* کارت‌های شماره دار */
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.benefit-card {
+  background-color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 16px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.benefit-num {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1;
+}
+
+.benefit-card-content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.benefit-card-content p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.btn-more {
+  align-self: flex-start;
+  padding: 12px 28px;
+}
+
+
+/* ==========================================
+   OUR PROCESS SECTION STYLES (کوچک‌شده)
+   ========================================== */
+.process-section {
+  width: 100%;
+  
+  /* کاهش ارتفاع عکس پس‌زمینه */
+  min-height: 380px;       /* ارتفاع کمتر و باریک‌تر */
+  padding: 24px 0;         /* فاصله کمتر از بالا و پایین */
+  
+  position: relative;
+  z-index: 1;
+  
+  background-image: url('images/6.avif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  display: flex;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.process-container {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+/* کارت سفید شناور (جمع‌وجورتر و کوچک‌تر) */
+.process-card {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  
+  padding: 22px 24px;      /* پدینگ داخلی کمتر جهت کوچک شدن کارت */
+  border-radius: 16px;
+  max-width: 350px;        /* عرض کارت از ۴۲۰ به ۳۵۰ کاهش یافت */
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* فونت‌ها و فاصله‌های ظریف‌تر داخل کارت */
+.process-title {
+  font-size: 22px;         /* کوچک‌تر شدن عنوان */
+  font-weight: 600;
+  color: #111;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin: 6px 0 8px 0;
+}
+
+.process-subtitle {
+  font-size: 11px;         /* کوچک‌تر شدن متن زیر عنوان */
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+/* مراحل سه گانه */
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;               /* فاصله کمتر بین مراحل */
+  margin-bottom: 20px;
+}
+
+.step-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.step-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.3;
+}
+
+.step-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.3;
+}
+
+.step-desc {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* دکمه کوچک‌تر */
+.btn-process {
+  align-self: flex-start;
+  padding: 8px 18px;
+  font-size: 12px;
+  border-radius: 20px;
+}
+
+/* ریست کلی برای جلوگیری از شکستن لایه‌ها */
+* {
+  box-sizing: border-box;
+}
+
+.latest-properties {
+  padding: 80px 0;
+  width: 100%;
+}
+
+/* هدر دو ستونه */
+.properties-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.properties-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: #111;
+  margin-top: 8px;
+  letter-spacing: -0.5px;
+}
+
+.properties-desc {
+  font-size: 13px;
+  color: #666;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+/* تب‌های فیلتر */
+.property-filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab.active,
+.filter-tab:hover {
+  background-color: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ==========================================
+   شبکه‌بندی (CSS Grid اصلاح شده)
+   ========================================== */
+.properties-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 24px !important;            /* فاصله بین کارت‌ها */
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.property-card {
+  /* محاسبه عرض دقیق: (کل عرض - ۴۸px مجموع فاصله بین ۳ کارت) تقسیم بر ۳ */
+  width: calc((100% - 48px) / 3) !important; 
+  box-sizing: border-box !important;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  background: #eee;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.p-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.p-badge.dark {
+  background-color: #111;
+  color: #fff;
+}
+
+.p-badge.light {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #111;
+  backdrop-filter: blur(4px);
+}
+
+/* محتوای کارت */
+.card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-location {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.card-features {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 14px;
+}
+
+/* فوتر کارت (مشاور + قیمت) */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* چسبیدن به پایین کارت */
+}
+
+.agent-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.agent-name {
+  font-size: 12px;
+  color: #555;
+  font-weight: 500;
+}
+
+.property-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.properties-action {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 40px;
+}
+
+/* ==========================================
+   TESTIMONIALS SECTION STYLES
+   ========================================== */
+.testimonials-section {
+  padding: 80px 0;
+  width: 100%;
+  background: #eee;
+  overflow: hidden; /* جلوگیری از اسکرول افقی صفحه */
+}
+
+.container {
+  max-width: 1200px; /* یا همان عرضی که برای بخش‌های بالا ست کرده‌اید */
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.testimonials-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.testimonials-title {
+  font-size: 38px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: -0.5px;
+  margin: 12px 0 16px 0;
+}
+
+.testimonials-subtitle {
+  font-size: 14px;
+  color: #666;
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+/* ساختار Marquee */
+.marquee-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+
+  /* افکت سایه/محوشدگی نرم در لبه‌های چپ و راست */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+
+
+
+.marquee-row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+
+/* کارت نظر مشتری */
+.testimonial-card {
+  width: 320px;
+  background-color: #f7f8fa;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.stars {
+  color: #f59e0b;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.t-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.t-desc {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.t-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.t-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.t-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* ==========================================
+   انیمیشن‌های حرکت ردیف‌ها
+   ========================================== */
+
+/* ردیف بالا: حرکت به چپ */
+.marquee-left .marquee-track {
+  animation: scrollLeft 30s linear infinite;
+}
+
+/* ردیف پایین: حرکت به راست */
+.marquee-right .marquee-track {
+  animation: scrollRight 30s linear infinite;
+}
+
+/* توقف انیمیشن هنگام هاور موس (روی کارت) */
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+
+
+.stats{
+    width: 100%;
+    background: #0f0f0f;
+    padding: 70px 8%;
+    margin-bottom: 50px;
+}
+
+.stats-container{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat-box{
+    flex: 1;
+    padding: 0 30px;
+}
+
+.stat-box:not(:last-child){
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-box h2{
+    font-size: 40px;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: -50px;
+}
+
+.stat-box h4{
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.stat-box p{
+    color: #b5b5b5;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: -50px;
+}
+
+.blog{
+    width:100%;
+    padding:80px 8%;
+    background:#fff;
+}
+
+.blog-header{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:50px;
+    margin-bottom:60px;
+}
+
+.blog-title{
+    flex:1;
+}
+
+.sub-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#333;
+    margin-bottom:10px;
+}
+
+.circle{
+    width:12px;
+    height:12px;
+    border:2px solid #333;
+    border-radius:50%;
+}
+
+.blog-title h2{
+    font-size:40px;
+    font-weight:500;
+    color:#111;
+}
+
+.blog-text{
+    flex:1;
+    display:flex;
+    justify-content:flex-end;
+}
+
+.blog-text p{
+    max-width:430px;
+    font-size:15px;
+    line-height:1.7;
+    color:#555;
+    margin-top: 50px;
+}
+
+.blog-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.blog-card{
+    background:#f8f8f8;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.blog-card:hover{
+    transform:translateY(-8px);
+}
+
+.blog-card img{
+    width:100%;
+    height: 250px;
+    object-fit:cover;
+    display:block;
+    border-radius: 10px;
+}
+
+.blog-content{
+    padding:25px;
+}
+
+.blog-content h3{
+    font-size:20px;
+    font-weight:500;
+    color:#111;
+    line-height:1.3;
+    margin-bottom:18px;
+}
+
+.blog-content p{
+    font-size:15px;
+    color:#666;
+    line-height:1.8;
+}
+
+
+@media (max-width: 768px){
+
+    .stats{
+        padding: 60px 25px;
+    }
+
+    .stats-container{
+        flex-direction: column;
+    }
+
+    .stat-box{
+        padding: 35px 0;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-box:last-child{
+        border-bottom: none;
+    }
+
+    .stat-box h2{
+        font-size: 48px;
+    }
+
+    .stat-box h4{
+        font-size: 20px;
+    }
+
+    .stat-box p{
+        font-size: 15px;
+    }
+}
+
+
+
+/* تعریف Keyframes */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+
+
+@media (max-width: 992px) {
+  .property-card {
+    width: calc((100% - 24px) / 2) !important;
+  }
+}
+
+/* برای موبایل: تبدیل به ۱ ستون */
+@media (max-width: 600px) {
+  .property-card {
+    width: 100% !important;
+  }
+}
+
+/* ==========================================
+   ریسپانسیو (موبایل و تبلت)
+   ========================================== */
+@media (max-width: 992px) {
+  .properties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* تبلت: ۲ ستون */
+  }
+  .properties-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .properties-grid {
+    grid-template-columns: 1fr; /* موبایل: ۱ ستون */
+  }
+}
+
+/* ==========================================
+   ریسپانسیو (موبایل و تبلت)
+   ========================================== */
+@media (max-width: 768px) {
+  .process-section {
+    padding: 40px 0;
+    min-height: auto;
+  }
+
+  .process-container {
+    justify-content: center; /* وسط‌چین شدن کارت در موبایل */
+  }
+
+  .process-card {
+    max-width: 100%;
+    padding: 28px 20px;
+  }
+
+  .process-title {
+    font-size: 24px;
+  }
+}
+
+/* ==========================================
+   ریسپانسیو برای تبلت و موبایل
+   ========================================== */
+@media (max-width: 992px) {
+  .benefits-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .image-gallery {
+    height: 420px;
+  }
+}
+
+@media (max-width: 576px) {
+  .image-gallery {
+    height: 350px;
+  }
+
+  .floating-badge {
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+
+  .benefits-title {
+    font-size: 28px;
+  }
+}
+
+/* ==========================================
+   EXPLORE CITIES SECTION STYLES
+   ========================================== */
+.explore-cities {
+  padding: 80px 0;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* هدر وسط‌چین */
+.cities-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.cities-title {
+  font-size: 38px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: -0.5px;
+  margin: 12px 0 16px 0;
+}
+
+.cities-subtitle {
+  font-size: 14px;
+  color: #666;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+/* شبکه‌بندی کارت‌ها */
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+/* ردیف اول: ۳ کارت (هر کدام ۲ ستون از ۶) */
+.city-card.col-3 {
+  grid-column: span 2;
+}
+
+/* ردیف دوم: ۲ کارت (هر کدام ۳ ستون از ۶) */
+.city-card.col-2 {
+  grid-column: span 3;
+}
+
+.city-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* فریم عکس */
+.city-img-wrapper {
+  width: 100%;
+  height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.city-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.city-card:hover .city-img {
+  transform: scale(1.04);
+}
+
+/* متن‌های زیر کارت */
+.city-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.city-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+.city-count {
+  font-size: 13px;
+  color: #777;
+}
+
+.footer{
+
+    background:#111;
+    margin-top:250px;
+    padding:80px 8%;
+    position:relative;
+
+}
+
+/* Banner */
+
+.footer-banner{
+
+    width:70%;
+    height:420px;
+
+    margin:auto;
+
+    transform:translateY(-160px);
+
+    position:relative;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+}
+
+.footer-banner img{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+}
+
+.footer-banner::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+}
+
+.banner-content{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    text-align:center;
+
+    color:#fff;
+
+    width:80%;
+
+}
+
+.banner-content h2{
+
+    font-size:52px;
+    margin-bottom:20px;
+
+}
+
+.banner-content p{
+
+    line-height:1.8;
+    margin-bottom:35px;
+
+}
+
+.banner-btn{
+    display:inline-block;
+    background:#fff;
+    color:#111;
+    padding:14px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    transition:0.3s ease;
+}
+
+.banner-btn:hover{
+    background:#d6d6d6;
+    transform:translateY(-3px);
+}
+
+/* Footer */
+
+.footer-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:60px;
+
+    margin-top:-80px;
+
+}
+
+.footer-box h3{
+
+    color:#fff;
+
+    margin-bottom:20px;
+
+}
+
+.footer-box p,
+.footer-box a{
+
+    display:block;
+
+    color:#bdbdbd;
+
+    text-decoration:none;
+
+    margin-bottom:12px;
+
+}
+
+.footer-box a{
+    display:block;
+    color:#bdbdbd;
+    text-decoration:none;
+    margin-bottom:12px;
+    transition:0.3s ease;
+}
+
+.footer-box a:hover{
+    color:#fff;
+    transform:translateX(6px);
+}
+
+.newsletter{
+
+    display:flex;
+
+    margin-top:20px;
+
+}
+
+.newsletter input{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:30px 0 0 30px;
+
+}
+
+.newsletter button{
+
+    width:60px;
+
+    border:none;
+
+    background:#fff;
+
+    border-radius:0 30px 30px 0;
+
+    cursor:pointer;
+
+}
+
+.footer-bottom{
+
+    margin-top:60px;
+
+    border-top:1px solid #333;
+
+    padding-top:30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:#aaa;
+
+}
+
+.socials a{
+
+    color:#aaa;
+    margin-left:15px;
+    text-decoration:none;
+    transition: .3s;
+
+}
+
+.socials a:hover{
+    color: #fff;
+}
+
+.socials span{
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+@media(max-width:768px){
+
+.footer-banner{
+
+width:100%;
+height:260px;
+
+}
+
+.banner-content h2{
+
+font-size:32px;
+
+}
+
+.footer-container{
+
+grid-template-columns:1fr;
+
+margin-top:-100px;
+
+}
+
+.footer-bottom{
+
+flex-direction:column;
+gap:20px;
+
+}
+
+}
+
+@media (max-width:992px){
+
+    .blog-header{
+        flex-direction:column;
+    }
+
+    .blog-title h2{
+        font-size:46px;
+    }
+
+    .blog-text{
+        justify-content:flex-start;
+    }
+
+    .blog-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media (max-width:768px){
+
+    .blog{
+        padding:70px 25px;
+    }
+
+    .blog-container{
+        grid-template-columns:1fr;
+    }
+
+    .blog-title h2{
+        font-size:38px;
+    }
+
+    .blog-text p{
+        font-size:17px;
+    }
+
+    .blog-card img{
+        height:260px;
+    }
+
+    .blog-content h3{
+        font-size:26px;
+    }
+
+    .blog-content p{
+        font-size:16px;
+    }
+
+}
+
+@media (max-width: 768px){
+
+    .stats{
+        padding: 60px 25px;
+    }
+
+    .stats-container{
+        flex-direction: column;
+    }
+
+    .stat-box{
+        padding: 35px 0;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-box:last-child{
+        border-bottom: none;
+    }
+
+    .stat-box h2{
+        font-size: 48px;
+    }
+
+    .stat-box h4{
+        font-size: 20px;
+    }
+
+    .stat-box p{
+        font-size: 15px;
+    }
+}
+
+/* ==========================================
+   ریسپانسیو (موبایل و تبلت)
+   ========================================== */
+@media (max-width: 992px) {
+  .city-card.col-3 {
+    grid-column: span 3; /* در تبلت ۲ کارت در یک ردیف */
+  }
+  .city-card.col-2 {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .cities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .city-card.col-3,
+  .city-card.col-2 {
+    grid-column: span 1; /* در موبایل کارت‌ها تک‌ستونه می‌شوند */
+  }
+
+  .cities-title {
+    font-size: 28px;
+  }
+
+  .city-img-wrapper {
+    height: 200px;
+  }
+}
+
+
+
+/* ==========================================
+   ریسپانسیو برای تبلت و موبایل
+   ========================================== */
+@media (max-width: 992px) {
+  .property-card1.card-large {
+    grid-column: span 12;
+  }
+  .property-card1 {
+    grid-column: span 6; /* در تبلت ۲ کارت در هر ردیف */
+  }
+}
+
+@media (max-width: 600px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .section-subtitle {
+    text-align: left;
+  }
+
+  .property-card1,
+  .property-card1.card-large {
+    grid-column: span 12; /* در موبایل ۱ کارت در هر ردیف */
+  }
+  
+  .card-image-wrapper1 {
+    height: 220px;
+  }
+}
+
+/* ==========================================
+   تنظیمات ریسپانسیو برای موبایل (زیر 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  /* نمایش دکمه دوخطی در سمت راست */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* مخفی کردن منو در حالت اولیه در موبایل */
+  .nav-content {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    flex-direction: column;
+    padding: 25px 20px;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 0 0 16px 16px;
+    
+    /* افکت باز و بست شدن کشویی */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  /* کلاسی که با کلیک جاوااسکریپت فعال می‌شود */
+  .nav-content.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-buttons .btn {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* واکنش‌گرایی برای موبایل و تبلت */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+  }
+}
